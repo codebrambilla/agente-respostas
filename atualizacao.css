@@ -1,0 +1,76 @@
+/* Tela de "Bella em atualização": mesma marca da consulta, sem nenhum caminho para outra tela. */
+:root {
+  --marinho: #003854; --ciano: #12cdff; --ciano-2: #0a8fc2;
+  --tinta: #14232e; --tinta-2: #55697a; --papel: #ffffff; --linha: #e1e9ef;
+  --ceu: linear-gradient(180deg, #e9f8ff 0%, #f6fcff 45%, #ffffff 80%);
+  --pilula: #eaf8ff; --pilula-borda: #bfe9fb; --pilula-tinta: #005a82;
+  --sombra: 0 2px 6px rgba(0, 56, 84, .06), 0 18px 44px rgba(0, 56, 84, .10);
+  --titulo: var(--marinho);
+}
+:root[data-tema="escuro"] {
+  --tinta: #e7eef3; --tinta-2: #9fb3c1; --papel: #10283a; --linha: #1f4258;
+  --ceu: linear-gradient(180deg, #0e2a3c 0%, #0b1d29 60%);
+  --pilula: #103a52; --pilula-borda: #1f5878; --pilula-tinta: #9fe6ff;
+  --sombra: none; --titulo: #ffffff; --ciano-2: #5fd6ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --tinta: #e7eef3; --tinta-2: #9fb3c1; --papel: #10283a; --linha: #1f4258;
+    --ceu: linear-gradient(180deg, #0e2a3c 0%, #0b1d29 60%);
+    --pilula: #103a52; --pilula-borda: #1f5878; --pilula-tinta: #9fe6ff;
+    --sombra: none; --titulo: #ffffff; --ciano-2: #5fd6ff;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--tinta); background: var(--ceu); background-attachment: fixed;
+  display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden;
+}
+
+.topo { padding: 22px 28px; }
+.marca { margin: 0; font-weight: 700; font-size: 1.05rem; color: var(--titulo); letter-spacing: .01em; }
+.marca span { font-weight: 500; color: var(--tinta-2); }
+
+main { flex: 1; display: grid; place-items: center; padding: 100px 20px 150px; position: relative; z-index: 1; }
+
+.cartao {
+  width: min(560px, 100%); background: var(--papel); border: 1px solid var(--linha);
+  border-radius: 24px; box-shadow: var(--sombra); padding: 34px 34px 30px; text-align: center;
+}
+.cartao img { display: block; margin: -96px auto 6px; width: 150px; height: auto; animation: flutua 4.5s ease-in-out infinite; }
+
+.estado {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px;
+  padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 600;
+  background: var(--pilula); border: 1px solid var(--pilula-borda); color: var(--pilula-tinta);
+}
+.estado i { width: 9px; height: 9px; border-radius: 50%; background: var(--ciano); box-shadow: 0 0 0 0 rgba(18, 205, 255, .6); animation: pulsa 1.8s ease-out infinite; }
+
+h1 { margin: 0 0 12px; font-size: clamp(1.45rem, 3.6vw, 1.85rem); line-height: 1.25; color: var(--titulo); }
+.cartao p.texto { margin: 0 auto 10px; max-width: 44ch; font-size: 1.02rem; line-height: 1.55; color: var(--tinta-2); }
+.cartao p.texto strong { color: var(--tinta); }
+
+.barra { height: 6px; margin: 22px auto 6px; max-width: 280px; border-radius: 999px; background: var(--linha); overflow: hidden; }
+.barra span { display: block; width: 40%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--ciano), var(--ciano-2)); animation: corre 2.2s ease-in-out infinite; }
+
+.assinatura { margin: 18px 0 0; font-size: .95rem; color: var(--tinta-2); }
+
+.ondas { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; height: 130px; z-index: 0; pointer-events: none; }
+footer { position: relative; z-index: 1; text-align: center; padding: 0 16px 18px; font-size: .82rem; color: var(--marinho); }
+:root[data-tema="escuro"] footer { color: #cfe8f5; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) footer { color: #cfe8f5; } }
+
+@keyframes flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes pulsa { 0% { box-shadow: 0 0 0 0 rgba(18, 205, 255, .55); } 100% { box-shadow: 0 0 0 10px rgba(18, 205, 255, 0); } }
+@keyframes corre { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { .cartao img, .estado i, .barra span { animation: none; } }
+
+@media (max-width: 520px) {
+  .topo { padding: 16px 18px; }
+  main { padding-top: 70px; }
+  .cartao { padding: 28px 22px 24px; border-radius: 20px; }
+  .cartao img { width: 124px; margin-top: -84px; }
+}

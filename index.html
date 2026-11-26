@@ -3,55 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Bella em atualizacao (26/11/2026): enquanto a Bella muda para o Databricks, a consulta
+  (consulta.html), a pagina inicial e a tela antiga mostram so este aviso, sem links nem
+  formulario. Para voltar, reverta o commit que trocou essas paginas.
+-->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Bella</title>
+<meta name="robots" content="noindex, nofollow">
+<title>Bella · em atualização</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="_estilo.css?v=20261014">
-<script src="tema.js?v=20261014n"></script>
+<link rel="stylesheet" href="atualizacao.css?v=20261126a">
+<script src="tema.js?v=20261019b"></script>
 </head>
 <body>
-<header class="topo">
-  <div class="topo-conteudo">
-    <img src="img/bella.png" alt="" width="58" height="63">
-    <div>
-      <p class="sobretitulo">Master Data</p>
-      <h1>Bella</h1>
-      <p class="sub">Agente de IA do time de Master Data</p>
-    </div>
-  </div>
-</header>
+<header class="topo"><p class="marca">Bella <span>· Master Data</span></p></header>
 
 <main>
-<div class="cartao">
-  <div class="resumo">
-    <p>A Bella responde às perguntas do time, do seu jeito, no Teams ou na <a href="consulta.html">página de consulta</a>.</p>
-  </div>
-
-  <h2>O que dá para perguntar</h2>
-  <ul>
-    <li><strong>Solicitações do Webformat</strong>: situação, o que a CH pediu, quantas estão paradas, urgentes, pendências, "como estão as minhas?".</li>
-    <li><strong>Catálogo do SAP</strong>: "já existe válvula gaveta DN 100?", "o que é o 1300031697?", se está bloqueado e qual usar no lugar.</li>
-    <li><strong>Dúvidas do cadastro</strong>: tipos de material, grupos, normas técnicas (NTS) e a base de conhecimento do time.</li>
-    <li><strong>Avisos no Teams</strong>: "me avisa quando a 3951 mudar", bom dia com a fila e resumo da semana.</li>
-  </ul>
-
-  <h2>Como ela trabalha</h2>
-  <ul>
-    <li>Só <strong>consulta</strong>: lê o Webformat e o SAP, sem aprovar, reprovar ou alterar nada.</li>
-    <li>É uma IA e pode errar: confira no Webformat ou no SAP antes de decidir.</li>
-  </ul>
-
-  <h2>Saiba mais</h2>
-  <ul>
-    <li><a href="consulta.html">Página de consulta</a>: usuários da Meetup entram com a conta Microsoft; o time interno, com a chave de acesso pessoal</li>
-    <li><a href="privacidade.html">Política de privacidade</a></li>
-    <li><a href="termos.html">Termos de uso</a></li>
-  </ul>
-
-  <h2>Contato</h2>
-  <p>Luiz Henrique Brambilla Teixeira · <a href="https://www.linkedin.com/in/lhbrambilla/">LinkedIn</a> · <a href="https://wa.me/5511980785908">WhatsApp (11) 98078-5908</a></p>
-</div>
+  <section class="cartao" aria-labelledby="titulo">
+    <img src="img/bella.png" alt="Bella" width="190" height="206">
+    <p class="estado"><i aria-hidden="true"></i>Em atualização</p>
+    <h1 id="titulo">Estou passando por atualizações&nbsp;🛠️</h1>
+    <p class="texto">A página de consulta está <strong>fora do ar por um tempo</strong> enquanto preparo novidades para vocês.</p>
+    <p class="texto">Assim que eu voltar, vocês recebem um aviso. Obrigada pela paciência!</p>
+    <div class="barra" aria-hidden="true"><span></span></div>
+    <p class="assinatura">Até já,<br><strong>Bella</strong> 💙</p>
+  </section>
 </main>
+
+<svg class="ondas" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 60 C 240 20, 480 20, 720 50 S 1200 90, 1440 40 L1440 120 L0 120Z" fill="#12cdff" opacity=".22"/>
+  <path d="M0 85 C 260 55, 520 60, 760 80 S 1220 105, 1440 70 L1440 120 L0 120Z" fill="#12cdff" opacity=".35"/>
+</svg>
 <footer>Master Data · uso interno</footer>
 </body>
 </html>
